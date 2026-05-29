@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Plataforma educativa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --rojo: #b20023;
+      --azul-marino: #1b2737;
+      --azul-clarito: #d6e5fa;
+    }
+    body { font-family: Arial, sans-serif; margin: 0; background: var(--azul-clarito); }
+    header {
+      background: var(--azul-marino);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1.5rem 0.7rem 1.5rem;
+      position: relative;
+      border-bottom: 5px solid var(--rojo);
+    }
+    .encabezado-centro {
+      text-align: center;
+      flex: 1;
+    }
+    .logo-izq, .logo-der {
+      width: 90px; height: 90px; background: #fff; border-radius: 50%; padding: 5px;
+      object-fit: contain; box-shadow: 0 2px 10px #2222a922;
+      border: 3px solid var(--rojo);
+    }
+    .logo-izq { margin-right: 1.2rem;}
+    .logo-der { margin-left: 1.2rem;}
+    @media (max-width: 700px){
+      .logo-izq, .logo-der { width: 55px; height: 55px; }
+      header {flex-direction: column;}
+      .encabezado-centro { order: -1; margin-bottom: 0.5em;}
+    }
+    nav { background: var(--rojo); display: flex; justify-content: center; box-shadow: 0 2px 8px #ddd; }
+    nav button {
+      background: none;
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 1px;
+    }
+    nav button.active,
+    nav button:hover { border-bottom: 3px solid #fff; background: #93001c; }
+    section {
+      max-width: 900px; margin: 2rem auto; padding: 1.5rem;
+      background: #fff; border-radius: 10px; box-shadow: 0 4px 19px #2332391a;
+    }
+    h2 { color: var(--azul-marino);}
+    footer {
+      text-align: center; padding: 1em 0.5em; color: #fff;
+      background: var(--rojo);
+      margin-top: 2em;
+      font-weight: bold;
+      font-size: 1em;
+      letter-spacing: 1px;
+      border-top: 5px solid var(--azul-marino);
+    }
+    .quiz-option { display: block; margin: 0.5em 0; }
+    .quiz-result { margin-top: 1em; font-weight: bold; }
+    .img-cursos, .img-impresion {
+      max-width: 320px; border-radius: 10px; margin: 1em 0;
+      box-shadow: 0 2px 10px #1b27371a;
+      border: 3px solid var(--rojo);
+      display: block;
+    }
+    .rec-block {
+      background: #fff7f7; /* fondo rojizo claro */
+      border-left: 6px solid var(--azul-marino);
+      padding: 1em 1.5em;
+      margin: 1em 0;
+      border-radius: 8px;
+      color: var(--azul-marino);
+    }
+    .rec-block[data-yellow] {
+      background: #fff8e1;
+      border-left: 6px solid #ffc107;
+    }
+    .links-list li { margin-bottom: 0.5em; }
+    a { color: var(--rojo); text-decoration-thickness: 2px;}
+    a:hover { text-decoration: underline; color: var(--azul-marino);}
+    @media (max-width: 600px){
+      section {padding:0.7rem;}
+      .img-cursos, .img-impresion {max-width: 98vw;}
+      nav button {padding:0.8rem;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- LOGO UAGro izquierda -->
+    <img src="logo-uagro.png" alt="Logo UAGro" class="logo-izq"/>
+    <div class="encabezado-centro">
+      <h1 style="margin-bottom:0.2em;">Plataforma educativa</h1>
+      <div style="font-size:1.1em;color:#fff;">Creado por: GMH</div>
+    </div>
+    <!-- LOGO DOCTORADO derecha -->
+    <img src="logo-doctorado.png" alt="Logo Doctorado" class="logo-der"/>
+  </header>
+  <nav>
+    <button id="menu-cursos" class="active" onclick="mostrarMenu('cursos')">Cursos de diseño 3D</button>
+    <button id="menu-impresion" onclick="mostrarMenu('impresion')">Impresión 3D</button>
+    <button id="menu-evaluacion" onclick="mostrarMenu('evaluacion')">Preguntas Interactivas</button>
+  </nav>
+  <main>
+    <section id="contenido-cursos">
+      <h2>Cursos de diseño 3D</h2>
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80"
+        class="img-cursos"
+        alt="Modelado 3D ilustrativo">
+      <ul>
+        <li><strong>Manejo de Fusion 360</strong>
+          <ul>
+            <li>Introducción al software Fusion 360</li>
+            <li>Herramientas básicas de modelado</li>
+            <li>Creación y edición de bocetos</li>
+            <li>Extrusión y operaciones de sólido</li>
+            <li>Ensamblaje de piezas simples</li>
+            <li>Exportar archivos STL</li>
+          </ul>
+        </li>
+        <li><strong>Conceptos de diseño 3D</strong>
+          <ul>
+            <li>Dimensiones y tolerancias</li>
+            <li>Diseño para manufactura aditiva</li>
+            <li>Optimización de soportes</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="rec-block">
+        <strong>Recursos recomendados:</strong>
+        <ul class="links-list">
+          <li>
+            <a href="https://academy.autodesk.com/es/software/fusion-360" target="_blank">Curso básico gratuito de Fusion 360</a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=F1yPuSngKVI" target="_blank">Video: Tutorial introductorio a Fusion 360 (YouTube)</a>
+          </li>
+          <li>
+            <a href="https://help.autodesk.com/view/fusion360/ENU/" target="_blank">Centro de ayuda oficial de Fusion 360</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="contenido-impresion" style="display:none">
+      <h2>Impresión 3D</h2>
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80"
+        class="img-impresion"
+        alt="Impresora 3D">
+      <ul>
+        <li><strong>Parámetros de impresión</strong>
+          <ul>
+            <li>Configuración de temperatura</li>
+            <li>Velocidad de impresión</li>
+            <li>Altura de capa y relleno</li>
+            <li>Soportes y adherencia</li>
+          </ul>
+        </li>
+        <li><strong>Materiales comunes</strong>
+          <ul>
+            <li>PLA: fácil de imprimir, ideal para principiantes</li>
+            <li>ABS: mayor resistencia, requiere cama caliente</li>
+            <li>PETG: buena resistencia, fácil de imprimir</li>
+          </ul>
+        </li>
+        <li><strong>Preparación de archivos</strong>
+          <ul>
+            <li>Uso de programas laminadores (Cura, PrusaSlicer...)</li>
+            <li>Conversión y exportación a formato G-Code</li>
+            <li>Manejo seguro de la impresora</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="rec-block">
+        <strong>Recursos para empezar con la impresión 3D:</strong>
+        <ul class="links-list">
+          <li>
+            <a href="https://www.filament2print.com/es/blog/55-guia-impresion-3d.html" target="_blank">
+              Guía completa de impresión 3D (Filament2Print)
+            </a>
+          </li>
+          <li>
+            <a href="https://ultimaker.com/learn/getting-started-ultimaker-cura" target="_blank">
+              Introducción a Cura (Laminador de impresión 3D)
+            </a>
+          </li>
+          <li>
+            <a href="https://reprap.org/wiki/PLA/es" target="_blank">Todo sobre el material PLA</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="contenido-evaluacion" style="display:none">
+      <h2>Preguntas Interactivas</h2>
+      <div class="rec-block" data-yellow>
+        <strong>¡Demuestra tus conocimientos!</strong> Responde las preguntas y verifica tu aprendizaje.
+      </div>
+      <div>
+        <p><strong>1. ¿Cuál es la extensión de archivo más utilizada para exportar modelos 3D para impresión?</strong></p>
+        <label class="quiz-option"><input type="radio" name="q1" value="STL"> STL</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="JPG"> JPG</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="DOCX"> DOCX</label>
+      </div>
+      <div>
+        <p><strong>2. ¿Qué temperatura es ideal para imprimir PLA?</strong></p>
+        <label class="quiz-option"><input type="radio" name="q2" value="190-210°C"> 190-210°C</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="250-280°C"> 250-280°C</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="120-140°C"> 120-140°C</label>
+      </div>
+      <div>
+        <p><strong>3. ¿Qué software es popular para modelado 3D en educación?</strong></p>
+        <label class="quiz-option"><input type="radio" name="q3" value="Fusion 360"> Fusion 360</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="Word"> Word</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="Excel"> Excel</label>
+      </div>
+      <button onclick="verificarRespuestas()" style="margin:1.2em 0;background:#4975b7;color:white;padding:0.7em 1.1em;border:none;border-radius:8px;font-size:1em;cursor:pointer;">Enviar respuestas</button>
+      <div class="quiz-result" id="quiz-resultado"></div>
+      <div class="rec-block">
+        <strong>¿Quieres aprender más?</strong>
+        <ul class="links-list">
+          <li>
+            <a href="https://es.wikipedia.org/wiki/Modelado_3D" target="_blank">Artículo Wikipedia: Modelado 3D</a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/results?search_query=introduccion+impresion+3d" target="_blank">Videos introductorios sobre impresión 3D (YouTube)</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Plataforma educativa para diseño e impresión 3D &middot; UAGro <br/> &copy; 2026 GMH
+  </footer>
+  <script>
+    function mostrarMenu(menu) {
+      document.getElementById('contenido-cursos').style.display = menu === 'cursos' ? '' : 'none';
+      document.getElementById('contenido-impresion').style.display = menu === 'impresion' ? '' : 'none';
+      document.getElementById('contenido-evaluacion').style.display = menu === 'evaluacion' ? '' : 'none';
+      document.getElementById('menu-cursos').classList.toggle('active', menu === 'cursos');
+      document.getElementById('menu-impresion').classList.toggle('active', menu === 'impresion');
+      document.getElementById('menu-evaluacion').classList.toggle('active', menu === 'evaluacion');
+    }
+
+    function verificarRespuestas() {
+      const r1 = document.querySelector('input[name="q1"]:checked');
+      const r2 = document.querySelector('input[name="q2"]:checked');
+      const r3 = document.querySelector('input[name="q3"]:checked');
+      let correctas = 0;
+      if (r1 && r1.value === "STL") correctas++;
+      if (r2 && r2.value === "190-210°C") correctas++;
+      if (r3 && r3.value === "Fusion 360") correctas++;
+      if (!r1 || !r2 || !r3) {
+        document.getElementById("quiz-resultado").innerText = "Por favor, responde todas las preguntas.";
+      } else {
+        document.getElementById("quiz-resultado").innerText =
+          "Respuestas correctas: " + correctas + " de 3.";
+      }
+    }
+  </script>
+</body>
+</html>
